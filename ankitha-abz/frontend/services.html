@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services — Ankitha Beauty Zone | Bridal, Hair, Skin, Mehendi · Mysuru</title>
+<meta name="description" content="Explore all beauty services at Ankitha Beauty Zone — Bridal makeup, party glam, mehendi, hair styling, facials and more. Ladies only, Bhogadi Mysuru.">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body data-page="services">
+<div id="abz-cursor-dot"></div>
+<div id="abz-cursor-ring"></div>
+<div id="abz-toast-wrap"></div>
+
+<!-- NAV -->
+<nav id="nav" class="stuck">
+  <a href="/" class="nav-brand"><span class="nav-brand-script">Ankitha</span><span class="nav-brand-sub">ABZ Usha · Beauty Zone</span></a>
+  <div class="nav-links">
+    <a href="/" class="nav-link" data-page="home">Home</a>
+    <a href="/services.html" class="nav-link active" data-page="services">Services</a>
+    <a href="/gallery.html" class="nav-link" data-page="gallery">Gallery</a>
+    <a href="/booking.html" class="nav-link" data-page="booking">Booking</a>
+    <a href="/contact.html" class="nav-link" data-page="contact">Contact</a>
+    <a href="/booking.html" class="nav-book">Book Now</a>
+  </div>
+  <div class="nav-icons">
+    <a href="https://instagram.com/Ankitha_beauty_zone" target="_blank" class="nav-icon-btn"><i class="fa-brands fa-instagram"></i></a>
+    <a href="https://wa.me/916360645238" target="_blank" class="nav-icon-btn"><i class="fa-brands fa-whatsapp"></i></a>
+    <a href="tel:+916360645238" class="nav-icon-btn"><i class="fa-solid fa-phone"></i></a>
+  </div>
+  <button class="nav-ham" id="nav-ham"><span></span><span></span><span></span></button>
+</nav>
+<div class="mob-menu" id="mob-menu">
+  <a href="/">Home</a><a href="/services.html">Services</a><a href="/gallery.html">Gallery</a>
+  <a href="/booking.html">Booking</a><a href="/contact.html">Contact</a>
+  <div class="mob-socials">
+    <a href="https://instagram.com/Ankitha_beauty_zone" target="_blank" style="color:var(--gold)"><i class="fa-brands fa-instagram"></i></a>
+    <a href="https://wa.me/916360645238" target="_blank" style="color:#25D366"><i class="fa-brands fa-whatsapp"></i></a>
+    <a href="tel:+916360645238" style="color:var(--gold)"><i class="fa-solid fa-phone"></i></a>
+  </div>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="ph-content">
+    <div class="ph-bread"><a href="/">Home</a><span style="opacity:.4;margin:0 6px">/</span><span>Services</span></div>
+    <h1 class="ph-title">Our <em>Services</em></h1>
+  </div>
+</div>
+
+<!-- SERVICES SECTION -->
+<section class="sec" style="background:var(--beige)">
+  <div class="center reveal" style="margin-bottom:48px">
+    <div class="eyebrow" style="justify-content:center"><span class="eyebrow-line"></span><span class="eyebrow-text">What We Offer</span><span class="eyebrow-line"></span></div>
+    <h2 class="sec-title">Beauty for Every <em>Occasion</em></h2>
+    <div class="divider c"></div>
+    <p class="sec-body c">From intimate everyday care to grand bridal transformations — every service crafted exclusively for women.</p>
+  </div>
+
+  <!-- Filter Tabs -->
+  <div class="srv-filter reveal" id="srv-filter">
+    <button class="sf-btn on" onclick="filterServices('all',this)">All Services</button>
+    <button class="sf-btn" onclick="filterServices('bridal',this)">👰 Bridal</button>
+    <button class="sf-btn" onclick="filterServices('party',this)">💄 Party</button>
+    <button class="sf-btn" onclick="filterServices('mehendi',this)">🌿 Mehendi</button>
+    <button class="sf-btn" onclick="filterServices('hair',this)">✂️ Hair</button>
+    <button class="sf-btn" onclick="filterServices('skin',this)">✨ Skin</button>
+  </div>
+
+  <!-- Services Grid -->
+  <div class="srv-grid" id="srv-full-grid">
+    <div style="grid-column:1/-1;text-align:center;padding:60px"><i class="fa-solid fa-spinner fa-spin" style="font-size:28px;color:var(--gold)"></i></div>
+  </div>
+
+  <!-- Price Guide -->
+  <div class="reveal" style="margin-top:64px;background:var(--ink);padding:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:1px">
+    <div style="padding:32px 28px;background:rgba(28,20,16,.6);text-align:center">
+      <div style="font-family:var(--ff-script);font-size:28px;color:var(--gold);margin-bottom:6px">Bridal</div>
+      <div style="font-family:var(--ff-serif);font-size:32px;color:var(--white)">₹8,000+</div>
+      <div style="font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-top:6px">Complete Package</div>
+    </div>
+    <div style="padding:32px 28px;background:rgba(191,149,63,.1);border:1px solid rgba(191,149,63,.2);text-align:center">
+      <div style="font-family:var(--ff-script);font-size:28px;color:var(--gold);margin-bottom:6px">Party</div>
+      <div style="font-family:var(--ff-serif);font-size:32px;color:var(--white)">₹1,500+</div>
+      <div style="font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-top:6px">Glam Makeup</div>
+    </div>
+    <div style="padding:32px 28px;background:rgba(28,20,16,.6);text-align:center">
+      <div style="font-family:var(--ff-script);font-size:28px;color:var(--gold);margin-bottom:6px">Mehendi</div>
+      <div style="font-family:var(--ff-serif);font-size:32px;color:var(--white)">₹800+</div>
+      <div style="font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-top:6px">Intricate Designs</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="sec" style="background:var(--cream)">
+  <div class="center reveal" style="margin-bottom:52px">
+    <h2 class="sec-title">Why Choose <em>Ankitha Beauty Zone?</em></h2>
+    <div class="divider c"></div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:22px" class="reveal">
+    <div style="text-align:center;padding:32px 20px">
+      <div style="width:64px;height:64px;background:var(--gold-dim);border:1px solid rgba(191,149,63,.3);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:24px;color:var(--gold)"><i class="fa-solid fa-lock"></i></div>
+      <div style="font-family:var(--ff-serif);font-size:18px;color:var(--ink);margin-bottom:8px">Ladies Only</div>
+      <div style="font-size:12.5px;color:var(--mocha);line-height:1.75">A completely private and comfortable space exclusively for women.</div>
+    </div>
+    <div style="text-align:center;padding:32px 20px">
+      <div style="width:64px;height:64px;background:var(--gold-dim);border:1px solid rgba(191,149,63,.3);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:24px;color:var(--gold)"><i class="fa-solid fa-award"></i></div>
+      <div style="font-family:var(--ff-serif);font-size:18px;color:var(--ink);margin-bottom:8px">Certified Artists</div>
+      <div style="font-size:12.5px;color:var(--mocha);line-height:1.75">Professionally trained makeup artists with bridal specialization.</div>
+    </div>
+    <div style="text-align:center;padding:32px 20px">
+      <div style="width:64px;height:64px;background:var(--gold-dim);border:1px solid rgba(191,149,63,.3);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:24px;color:var(--gold)"><i class="fa-solid fa-flask"></i></div>
+      <div style="font-family:var(--ff-serif);font-size:18px;color:var(--ink);margin-bottom:8px">Premium Products</div>
+      <div style="font-size:12.5px;color:var(--mocha);line-height:1.75">Only top-grade, skin-friendly cosmetics and haircare products used.</div>
+    </div>
+    <div style="text-align:center;padding:32px 20px">
+      <div style="width:64px;height:64px;background:var(--gold-dim);border:1px solid rgba(191,149,63,.3);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:24px;color:var(--gold)"><i class="fa-solid fa-clock"></i></div>
+      <div style="font-family:var(--ff-serif);font-size:18px;color:var(--ink);margin-bottom:8px">On-Time Service</div>
+      <div style="font-size:12.5px;color:var(--mocha);line-height:1.75">We respect your time. Appointments honored punctually, every time.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA STRIP -->
+<div style="background:var(--gold);padding:52px 5vw;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px">
+  <div>
+    <div style="font-family:var(--ff-serif);font-size:30px;color:var(--ink)">Ready to <em>Book Your Appointment?</em></div>
+    <div style="font-size:13px;color:rgba(28,20,16,.6);margin-top:4px">Call us at +91 6360645238 or book online — slots fill up fast!</div>
+  </div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap">
+    <a href="/booking.html" class="btn btn-dark"><i class="fa-solid fa-calendar-check"></i><span>Book Online</span></a>
+    <a href="https://wa.me/916360645238" target="_blank" class="btn btn-wa"><i class="fa-brands fa-whatsapp"></i><span>WhatsApp Now</span></a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-grid">
+    <div><span class="foot-script">Ankitha</span><span class="foot-sub">ABZ Usha · Beauty Zone</span><p class="foot-desc">Bhogadi's premier ladies-only beauty studio.</p>
+      <div class="foot-socials">
+        <a class="foot-soc" href="https://instagram.com/Ankitha_beauty_zone" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+        <a class="foot-soc" href="https://wa.me/916360645238" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+        <a class="foot-soc" href="tel:+916360645238"><i class="fa-solid fa-phone"></i></a>
+      </div>
+    </div>
+    <div><div class="foot-col-title">Explore</div><div class="foot-links"><a href="/">Home</a><a href="/services.html">Services</a><a href="/gallery.html">Gallery</a><a href="/booking.html">Book</a><a href="/contact.html">Contact</a></div></div>
+    <div><div class="foot-col-title">Services</div><div class="foot-links"><a href="/services.html">Bridal Makeup</a><a href="/services.html">Party Makeup</a><a href="/services.html">Mehendi</a><a href="/services.html">Hair</a><a href="/services.html">Skin & Facials</a></div></div>
+    <div><div class="foot-col-title">Contact</div>
+      <div class="fci"><div class="fci-icon"><i class="fa-solid fa-location-dot"></i></div><div class="fci-text">Bhogadi, Mysuru, Karnataka 570009</div></div>
+      <div class="fci"><div class="fci-icon"><i class="fa-solid fa-phone"></i></div><div class="fci-text"><a href="tel:+916360645238" style="color:rgba(255,255,255,.5)">+91 6360645238</a></div></div>
+      <div class="fci"><div class="fci-icon"><i class="fa-solid fa-clock"></i></div><div class="fci-text">Mon–Sun: 9 AM – 8 PM</div></div>
+    </div>
+  </div>
+  <div class="foot-bottom"><p>© 2025 Ankitha Beauty Zone · Bhogadi, Mysuru</p></div>
+</footer>
+
+<!-- CHATBOT -->
+<button id="chat-btn" onclick="toggleChat()"><i class="fa-solid fa-comment-dots"></i></button>
+<div id="chat-panel">
+  <div class="cp-head"><div class="cp-av"><i class="fa-solid fa-sparkles"></i></div><div><div class="cp-name">ABZ Assistant</div><div class="cp-status">● Online</div></div><button class="cp-close" onclick="toggleChat()"><i class="fa-solid fa-xmark"></i></button></div>
+  <div class="cp-msgs" id="cp-msgs"><div class="cp-msg bot">Hi! 🌸 How can I help you today?</div></div>
+  <div class="cp-actions">
+    <button class="cp-action" onclick="chatAction('book')"><i class="fa-solid fa-calendar-check"></i>Book Appointment</button>
+    <button class="cp-action" onclick="chatAction('location')"><i class="fa-solid fa-location-dot"></i>Show Location</button>
+    <button class="cp-action" onclick="chatAction('call')"><i class="fa-solid fa-phone"></i>Call Now</button>
+    <button class="cp-action" onclick="chatAction('review')"><i class="fa-solid fa-star"></i>Give Review</button>
+  </div>
+  <div class="cp-input-row"><input class="cp-input" id="cp-input" placeholder="Type a message..."><button class="cp-send" onclick="chatSend()"><i class="fa-solid fa-paper-plane"></i></button></div>
+</div>
+<a id="wa-float" href="https://wa.me/916360645238?text=Hi%20Ankitha%20Beauty%20Zone!" target="_blank">
+  <div class="waf-icon"><i class="fa-brands fa-whatsapp"></i></div>
+  <div><div class="waf-lbl">Chat with us</div><div class="waf-name">WhatsApp</div></div>
+</a>
+
+<script src="/js/api.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>

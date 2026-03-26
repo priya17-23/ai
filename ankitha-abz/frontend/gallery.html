@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery — Ankitha Beauty Zone | Bridal, Mehendi, Makeup · Mysuru</title>
+<meta name="description" content="Browse our gallery of real work — bridal makeup, mehendi designs, party glam, hair styling and skin treatments at Ankitha Beauty Zone, Mysuru.">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body data-page="gallery">
+<div id="abz-cursor-dot"></div>
+<div id="abz-cursor-ring"></div>
+<div id="abz-toast-wrap"></div>
+
+<!-- NAV -->
+<nav id="nav" class="stuck">
+  <a href="/" class="nav-brand"><span class="nav-brand-script">Ankitha</span><span class="nav-brand-sub">ABZ Usha · Beauty Zone</span></a>
+  <div class="nav-links">
+    <a href="/" class="nav-link" data-page="home">Home</a>
+    <a href="/services.html" class="nav-link" data-page="services">Services</a>
+    <a href="/gallery.html" class="nav-link active" data-page="gallery">Gallery</a>
+    <a href="/booking.html" class="nav-link" data-page="booking">Booking</a>
+    <a href="/contact.html" class="nav-link" data-page="contact">Contact</a>
+    <a href="/booking.html" class="nav-book">Book Now</a>
+  </div>
+  <div class="nav-icons">
+    <a href="https://instagram.com/Ankitha_beauty_zone" target="_blank" class="nav-icon-btn"><i class="fa-brands fa-instagram"></i></a>
+    <a href="https://wa.me/916360645238" target="_blank" class="nav-icon-btn"><i class="fa-brands fa-whatsapp"></i></a>
+    <a href="tel:+916360645238" class="nav-icon-btn"><i class="fa-solid fa-phone"></i></a>
+  </div>
+  <button class="nav-ham" id="nav-ham"><span></span><span></span><span></span></button>
+</nav>
+<div class="mob-menu" id="mob-menu">
+  <a href="/">Home</a><a href="/services.html">Services</a><a href="/gallery.html">Gallery</a>
+  <a href="/booking.html">Booking</a><a href="/contact.html">Contact</a>
+  <div class="mob-socials">
+    <a href="https://instagram.com/Ankitha_beauty_zone" target="_blank" style="color:var(--gold)"><i class="fa-brands fa-instagram"></i></a>
+    <a href="https://wa.me/916360645238" target="_blank" style="color:#25D366"><i class="fa-brands fa-whatsapp"></i></a>
+  </div>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="ph-content">
+    <div class="ph-bread"><a href="/">Home</a><span style="opacity:.4;margin:0 6px">/</span><span>Gallery</span></div>
+    <h1 class="ph-title">Our <em>Gallery</em></h1>
+  </div>
+</div>
+
+<!-- GALLERY SECTION -->
+<section class="sec" style="background:var(--beige)">
+  <div class="center reveal" style="margin-bottom:44px">
+    <div class="eyebrow" style="justify-content:center"><span class="eyebrow-line"></span><span class="eyebrow-text">Real Work</span><span class="eyebrow-line"></span></div>
+    <h2 class="sec-title">Beauty That Speaks <em>For Itself</em></h2>
+    <div class="divider c"></div>
+    <p class="sec-body c">Every photo is real work from our studio. Browse by category to see what we can create for you.</p>
+  </div>
+
+  <!-- Filter -->
+  <div class="gal-filter reveal" style="justify-content:center;margin-bottom:32px">
+    <button class="sf-btn on" onclick="filterGallery('all',this)">All Work</button>
+    <button class="sf-btn" onclick="filterGallery('bridal',this)">👰 Bridal</button>
+    <button class="sf-btn" onclick="filterGallery('party',this)">💄 Party</button>
+    <button class="sf-btn" onclick="filterGallery('mehendi',this)">🌿 Mehendi</button>
+    <button class="sf-btn" onclick="filterGallery('hair',this)">✂️ Hair</button>
+    <button class="sf-btn" onclick="filterGallery('skin',this)">✨ Skin</button>
+  </div>
+
+  <!-- Gallery Grid -->
+  <div class="gal-grid reveal" id="gal-grid">
+    <div style="grid-column:1/-1;text-align:center;padding:60px"><i class="fa-solid fa-spinner fa-spin" style="font-size:28px;color:var(--gold)"></i></div>
+  </div>
+
+  <!-- Instagram CTA -->
+  <div style="text-align:center;margin-top:52px">
+    <p style="font-size:13.5px;color:var(--mocha);margin-bottom:16px">See more of our work on Instagram</p>
+    <a href="https://instagram.com/Ankitha_beauty_zone" target="_blank" class="btn btn-outline"><i class="fa-brands fa-instagram"></i><span>@Ankitha_beauty_zone</span></a>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" onclick="if(event.target===this)closeLb()">
+  <div class="lb-wrap">
+    <button class="lb-close" onclick="closeLb()"><i class="fa-solid fa-xmark"></i></button>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+      <button class="lb-nav" onclick="lbNav(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+      <div class="lb-counter" id="lb-counter"></div>
+      <button class="lb-nav" onclick="lbNav(1)"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+    <img id="lb-img" src="" alt="" style="max-width:100%;max-height:68vh;object-fit:contain;display:block;margin:0 auto">
+    <div class="lb-cap" id="lb-cap"></div>
+    <div class="lb-tags" id="lb-tags"></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-grid">
+    <div><span class="foot-script">Ankitha</span><span class="foot-sub">ABZ Usha · Beauty Zone</span><p class="foot-desc">Bhogadi's premier ladies-only beauty studio.</p>
+      <div class="foot-socials">
+        <a class="foot-soc" href="https://instagram.com/Ankitha_beauty_zone" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+        <a class="foot-soc" href="https://wa.me/916360645238" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+        <a class="foot-soc" href="tel:+916360645238"><i class="fa-solid fa-phone"></i></a>
+      </div>
+    </div>
+    <div><div class="foot-col-title">Explore</div><div class="foot-links"><a href="/">Home</a><a href="/services.html">Services</a><a href="/gallery.html">Gallery</a><a href="/booking.html">Book</a><a href="/contact.html">Contact</a></div></div>
+    <div><div class="foot-col-title">Services</div><div class="foot-links"><a href="/services.html">Bridal Makeup</a><a href="/services.html">Party Makeup</a><a href="/services.html">Mehendi</a><a href="/services.html">Hair</a><a href="/services.html">Skin</a></div></div>
+    <div><div class="foot-col-title">Contact</div>
+      <div class="fci"><div class="fci-icon"><i class="fa-solid fa-location-dot"></i></div><div class="fci-text">Bhogadi, Mysuru<br>Karnataka 570009</div></div>
+      <div class="fci"><div class="fci-icon"><i class="fa-solid fa-phone"></i></div><div class="fci-text"><a href="tel:+916360645238" style="color:rgba(255,255,255,.5)">+91 6360645238</a></div></div>
+    </div>
+  </div>
+  <div class="foot-bottom"><p>© 2025 Ankitha Beauty Zone · Bhogadi, Mysuru</p></div>
+</footer>
+
+<!-- CHATBOT -->
+<button id="chat-btn" onclick="toggleChat()"><i class="fa-solid fa-comment-dots"></i></button>
+<div id="chat-panel">
+  <div class="cp-head"><div class="cp-av"><i class="fa-solid fa-sparkles"></i></div><div><div class="cp-name">ABZ Assistant</div><div class="cp-status">● Online</div></div><button class="cp-close" onclick="toggleChat()"><i class="fa-solid fa-xmark"></i></button></div>
+  <div class="cp-msgs" id="cp-msgs"><div class="cp-msg bot">Hi! 🌸 Lovely gallery, isn't it? Want to book a service?</div></div>
+  <div class="cp-actions">
+    <button class="cp-action" onclick="chatAction('book')"><i class="fa-solid fa-calendar-check"></i>Book Appointment</button>
+    <button class="cp-action" onclick="chatAction('instagram')"><i class="fa-brands fa-instagram"></i>Open Instagram</button>
+    <button class="cp-action" onclick="chatAction('call')"><i class="fa-solid fa-phone"></i>Call Now</button>
+  </div>
+  <div class="cp-input-row"><input class="cp-input" id="cp-input" placeholder="Type a message..."><button class="cp-send" onclick="chatSend()"><i class="fa-solid fa-paper-plane"></i></button></div>
+</div>
+<a id="wa-float" href="https://wa.me/916360645238?text=Hi%20Ankitha%20Beauty%20Zone!" target="_blank">
+  <div class="waf-icon"><i class="fa-brands fa-whatsapp"></i></div>
+  <div><div class="waf-lbl">Chat with us</div><div class="waf-name">WhatsApp</div></div>
+</a>
+
+<script src="/js/api.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>

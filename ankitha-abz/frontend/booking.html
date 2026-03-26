@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Appointment — Ankitha Beauty Zone · Bhogadi, Mysuru</title>
+<meta name="description" content="Book your beauty appointment online at Ankitha Beauty Zone, Bhogadi Mysuru. Select service, date, time and pay securely via UPI.">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body data-page="booking">
+<div id="abz-cursor-dot"></div>
+<div id="abz-cursor-ring"></div>
+<div id="abz-toast-wrap"></div>
+
+<!-- NAV -->
+<nav id="nav" class="stuck">
+  <a href="/" class="nav-brand"><span class="nav-brand-script">Ankitha</span><span class="nav-brand-sub">ABZ Usha · Beauty Zone</span></a>
+  <div class="nav-links">
+    <a href="/" class="nav-link" data-page="home">Home</a>
+    <a href="/services.html" class="nav-link" data-page="services">Services</a>
+    <a href="/gallery.html" class="nav-link" data-page="gallery">Gallery</a>
+    <a href="/booking.html" class="nav-link active" data-page="booking">Booking</a>
+    <a href="/contact.html" class="nav-link" data-page="contact">Contact</a>
+    <a href="/booking.html" class="nav-book">Book Now</a>
+  </div>
+  <div class="nav-icons">
+    <a href="https://instagram.com/Ankitha_beauty_zone" target="_blank" class="nav-icon-btn"><i class="fa-brands fa-instagram"></i></a>
+    <a href="https://wa.me/916360645238" target="_blank" class="nav-icon-btn"><i class="fa-brands fa-whatsapp"></i></a>
+    <a href="tel:+916360645238" class="nav-icon-btn"><i class="fa-solid fa-phone"></i></a>
+  </div>
+  <button class="nav-ham" id="nav-ham"><span></span><span></span><span></span></button>
+</nav>
+<div class="mob-menu" id="mob-menu">
+  <a href="/">Home</a><a href="/services.html">Services</a><a href="/gallery.html">Gallery</a>
+  <a href="/booking.html">Booking</a><a href="/contact.html">Contact</a>
+  <div class="mob-socials">
+    <a href="https://instagram.com/Ankitha_beauty_zone" target="_blank" style="color:var(--gold)"><i class="fa-brands fa-instagram"></i></a>
+    <a href="https://wa.me/916360645238" target="_blank" style="color:#25D366"><i class="fa-brands fa-whatsapp"></i></a>
+  </div>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="ph-content">
+    <div class="ph-bread"><a href="/">Home</a><span style="opacity:.4;margin:0 6px">/</span><span>Book Appointment</span></div>
+    <h1 class="ph-title">Book an <em>Appointment</em></h1>
+  </div>
+</div>
+
+<!-- BOOKING SECTION -->
+<section class="sec" style="background:var(--beige)">
+  <div class="booking-wrap">
+
+    <!-- LEFT: FORM -->
+    <div>
+      <div class="book-card reveal">
+        <div style="margin-bottom:28px">
+          <div class="eyebrow"><span class="eyebrow-line"></span><span class="eyebrow-text">Step 1 — Your Details</span></div>
+          <h3 style="font-family:var(--ff-serif);font-size:22px;font-weight:400;margin-top:6px">Personal Information</h3>
+        </div>
+        <div class="form-row">
+          <div class="form-grp">
+            <label class="form-lbl">Full Name *</label>
+            <input class="form-ctrl" id="bk-name" placeholder="Your name" oninput="updateWABtn()">
+          </div>
+          <div class="form-grp">
+            <label class="form-lbl">Phone Number *</label>
+            <input class="form-ctrl" id="bk-phone" placeholder="+91 XXXXX XXXXX" type="tel">
+          </div>
+        </div>
+
+        <div style="margin-top:24px;margin-bottom:28px;padding-top:24px;border-top:1px solid var(--beige-dk)">
+          <div class="eyebrow"><span class="eyebrow-line"></span><span class="eyebrow-text">Step 2 — Choose Service</span></div>
+          <h3 style="font-family:var(--ff-serif);font-size:22px;font-weight:400;margin-top:6px;margin-bottom:18px">Select Your Service</h3>
+          <div class="form-grp">
+            <label class="form-lbl">Service *</label>
+            <select class="form-ctrl" id="bk-service"><option value="">— Loading services... —</option></select>
+          </div>
+          <!-- Price preview -->
+          <div id="price-preview" style="display:none;background:var(--gold-dim);border:1px solid rgba(191,149,63,.3);padding:14px 16px;margin-top:8px">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div style="font-size:13px;color:var(--mocha)" id="pp-name"></div>
+              <div style="font-family:var(--ff-serif);font-size:22px;color:var(--gold)" id="pp-price"></div>
+            </div>
+            <div id="pp-discount" style="display:none;font-size:12px;color:#3CA064;margin-top:4px"></div>
+            <div id="pp-final" style="display:none;font-family:var(--ff-serif);font-size:18px;color:var(--bark);margin-top:4px;font-weight:500"></div>
+          </div>
+          <!-- Optional: Event + Skin type -->
+          <div class="form-row" style="margin-top:14px">
+            <div class="form-grp">
+              <label class="form-lbl">Event Type (Optional)</label>
+              <select class="form-ctrl" id="quiz-event">
+                <option value="">Select event...</option>
+                <option>Wedding / Bride</option><option>Reception</option><option>Engagement</option>
+                <option>Sangeet / Mehendi</option><option>Festival</option><option>Birthday</option>
+                <option>Corporate Event</option><option>Casual / Everyday</option>
+              </select>
+            </div>
+            <div class="form-grp">
+              <label class="form-lbl">Skin Type (Optional)</label>
+              <select class="form-ctrl" id="quiz-skin">
+                <option value="">Select skin type...</option>
+                <option>Normal</option><option>Oily</option><option>Dry</option>
+                <option>Combination</option><option>Sensitive</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div style="padding-top:24px;border-top:1px solid var(--beige-dk);margin-bottom:28px">
+          <div class="eyebrow"><span class="eyebrow-line"></span><span class="eyebrow-text">Step 3 — Pick Date & Time</span></div>
+          <h3 style="font-family:var(--ff-serif);font-size:22px;font-weight:400;margin-top:6px;margin-bottom:14px">Select Date</h3>
+          <!-- Calendar -->
+          <div class="cal-wrap">
+            <div class="cal-head">
+              <button class="cal-btn" onclick="calPrev()"><i class="fa-solid fa-chevron-left"></i></button>
+              <div class="cal-month" id="cal-month"></div>
+              <button class="cal-btn" onclick="calNext()"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+            <div class="cal-hdr">
+              <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+            </div>
+            <div class="cal-days" id="cal-days"></div>
+          </div>
+
+          <h3 style="font-family:var(--ff-serif);font-size:20px;font-weight:400;margin:20px 0 10px">Available Time Slots</h3>
+          <div id="slot-warn" style="display:none" class="slot-warn"></div>
+          <div id="slots-grid" class="slots-grid">
+            <div style="grid-column:1/-1;text-align:center;padding:16px;color:var(--dust);font-size:13px"><i class="fa-solid fa-calendar-day" style="color:var(--gold)"></i> Select a date above to see available slots</div>
+          </div>
+        </div>
+
+        <div style="padding-top:24px;border-top:1px solid var(--beige-dk);margin-bottom:28px">
+          <div class="eyebrow"><span class="eyebrow-line"></span><span class="eyebrow-text">Step 4 — Coupon (Optional)</span></div>
+          <h3 style="font-family:var(--ff-serif);font-size:22px;font-weight:400;margin-top:6px;margin-bottom:14px">Apply Coupon</h3>
+          <div style="display:flex;gap:10px">
+            <input class="form-ctrl" id="coupon-inp" placeholder="Enter coupon code e.g. BRIDE20" style="flex:1;text-transform:uppercase">
+            <button class="btn btn-outline" onclick="applyCoupon()" style="white-space:nowrap"><i class="fa-solid fa-tag"></i> Apply</button>
+          </div>
+          <div id="coupon-res" style="font-size:12.5px;margin-top:8px;min-height:18px"></div>
+          <div style="margin-top:10px;font-size:12px;color:var(--dust)">Active codes: <strong style="color:var(--gold)">BRIDE20</strong> · <strong style="color:var(--gold)">FIRST15</strong> · <strong style="color:var(--gold)">GLOW25</strong></div>
+        </div>
+
+        <div style="padding-top:24px;border-top:1px solid var(--beige-dk);margin-bottom:28px">
+          <div class="form-grp">
+            <label class="form-lbl">Special Notes (Optional)</label>
+            <textarea class="form-ctrl" id="bk-notes" rows="3" placeholder="Any special requests, allergies, or instructions..."></textarea>
+          </div>
+        </div>
+
+        <!-- Submit -->
+        <div style="display:flex;gap:14px;flex-wrap:wrap">
+          <button class="btn btn-gold" id="book-btn" onclick="submitBooking()" style="flex:1;justify-content:center;padding:16px">
+            <i class="fa-solid fa-calendar-check"></i><span>Confirm Appointment</span>
+          </button>
+          <a id="wa-book-btn" href="https://wa.me/916360645238" target="_blank" class="btn btn-wa" style="padding:16px 22px">
+            <i class="fa-brands fa-whatsapp"></i><span>Book via WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: SIDEBAR -->
+    <div class="book-sidebar">
+      <!-- Salon Info -->
+      <div class="book-card reveal" style="background:var(--ink);padding:28px">
+        <div style="font-size:9.5px;letter-spacing:3.5px;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:16px">Salon Info</div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div style="display:flex;gap:11px;align-items:flex-start">
+            <div style="width:34px;height:34px;background:rgba(191,149,63,.12);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;color:var(--gold)"><i class="fa-solid fa-clock"></i></div>
+            <div><div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.35)">Timings</div><div style="font-size:13.5px;color:rgba(255,255,255,.75);margin-top:2px">Mon–Sun: 9:00 AM – 8:00 PM</div></div>
+          </div>
+          <div style="display:flex;gap:11px;align-items:flex-start">
+            <div style="width:34px;height:34px;background:rgba(191,149,63,.12);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;color:var(--gold)"><i class="fa-solid fa-location-dot"></i></div>
+            <div><div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.35)">Location</div><div style="font-size:13.5px;color:rgba(255,255,255,.75);margin-top:2px">Bhogadi, Mysuru<br>Karnataka 570009</div></div>
+          </div>
+          <div style="display:flex;gap:11px;align-items:flex-start">
+            <div style="width:34px;height:34px;background:rgba(191,149,63,.12);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;color:var(--gold)"><i class="fa-solid fa-phone"></i></div>
+            <div><div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.35)">Phone</div><a href="tel:+916360645238" style="font-size:13.5px;color:var(--gold-lt);margin-top:2px;display:block">+91 6360645238</a></div>
+          </div>
+          <div style="display:flex;gap:11px;align-items:flex-start">
+            <div style="width:34px;height:34px;background:rgba(191,149,63,.12);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;color:var(--gold)"><i class="fa-solid fa-lock"></i></div>
+            <div><div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.35)">Policy</div><div style="font-size:13.5px;color:rgba(255,255,255,.75);margin-top:2px">Ladies only · Safe & private</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- UPI QR -->
+      <div class="book-card reveal" style="background:var(--ink);padding:0;overflow:hidden">
+        <div style="padding:22px 22px 14px;border-bottom:1px solid rgba(255,255,255,.07)">
+          <div style="font-size:9.5px;letter-spacing:3.5px;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:4px">After Booking</div>
+          <div style="font-family:var(--ff-serif);font-size:20px;color:var(--gold-lt)">💳 UPI Payment</div>
+          <div style="font-size:12px;color:rgba(255,255,255,.45);margin-top:5px;line-height:1.6">Scan & pay via any UPI app to confirm your slot. Upload screenshot after payment.</div>
+        </div>
+        <div class="qr-box">
+          <!-- Real QR generated on page load -->
+          <div style="background:white;padding:12px;display:inline-block;margin-bottom:12px;box-shadow:0 2px 14px rgba(0,0,0,.2)">
+            <div id="upi-qr-canvas"></div>
+          </div>
+          <div class="qr-lbl">UPI ID</div>
+          <div class="qr-upi">6360645238@ybl</div>
+          <div style="font-size:9.5px;color:rgba(255,255,255,.3);margin-bottom:14px">Ankitha Beauty Zone · PhonePe / GPay / Paytm</div>
+          <!-- Amount input for QR -->
+          <div style="width:100%;margin-bottom:12px">
+            <div style="font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:7px">Enter Amount to Generate QR</div>
+            <div style="display:flex;gap:7px">
+              <input id="upi-amount" type="number" placeholder="₹ Amount" style="flex:1;padding:9px 12px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12);color:white;font-size:13px;outline:none;font-family:inherit" oninput="updateQR()">
+              <button onclick="updateQR()" style="padding:9px 13px;background:var(--gold);color:var(--ink);font-size:10px;letter-spacing:1px;cursor:pointer;font-weight:600">QR</button>
+            </div>
+          </div>
+          <!-- App deep links -->
+          <div class="upi-apps" style="margin-bottom:14px">
+            <a href="gpay://upi/pay?pa=6360645238@ybl&pn=AnkithaBeautyZone&cu=INR" class="upi-app"><span>💚</span> GPay</a>
+            <a href="phonepe://pay?pa=6360645238@ybl&pn=AnkithaBeautyZone&cu=INR" class="upi-app"><span>💜</span> PhonePe</a>
+            <a href="paytmmp://pay?pa=6360645238@ybl&pn=AnkithaBeautyZone&cu=INR" class="upi-app"><span>💙</span> Paytm</a>
+            <a href="upi://pay?pa=6360645238@ybl&pn=AnkithaBeautyZone&cu=INR" class="upi-app"><span>🔵</span> BHIM</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Offers -->
+      <div class="book-card reveal" style="background:var(--gold-dim);border:1px solid rgba(191,149,63,.3)">
+        <div style="font-size:9.5px;letter-spacing:3.5px;text-transform:uppercase;color:var(--gold);margin-bottom:14px">🎁 Active Offers</div>
+        <div style="display:flex;flex-direction:column;gap:10px" id="sidebar-offers">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div><span style="font-size:12px;font-weight:600;color:var(--bark)">BRIDE20</span><span style="font-size:11.5px;color:var(--mocha)"> — 20% Bridal off</span></div>
+            <button onclick="copyCode('BRIDE20')" style="font-size:10px;color:var(--gold);padding:3px 9px;border:1px solid rgba(191,149,63,.4)">Copy</button>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div><span style="font-size:12px;font-weight:600;color:var(--bark)">FIRST15</span><span style="font-size:11.5px;color:var(--mocha)"> — 15% first visit</span></div>
+            <button onclick="copyCode('FIRST15')" style="font-size:10px;color:var(--gold);padding:3px 9px;border:1px solid rgba(191,149,63,.4)">Copy</button>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div><span style="font-size:12px;font-weight:600;color:var(--bark)">GLOW25</span><span style="font-size:11.5px;color:var(--mocha)"> — 25% hair+facial</span></div>
+            <button onclick="copyCode('GLOW25')" style="font-size:10px;color:var(--gold);padding:3px 9px;border:1px solid rgba(191,149,63,.4)">Copy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING CONFIRMATION MODAL -->
+<div id="confirm-modal">
+  <div class="cm-box">
+    <div class="cm-icon">🎉</div>
+    <div class="cm-title">Appointment Booked!</div>
+    <div class="cm-sub">Thank you! Your appointment at <strong>Ankitha Beauty Zone</strong> is confirmed. Please complete payment to finalize.</div>
+    <div class="cm-ref" id="cm-ref"></div>
+    <input type="hidden" id="cm-booking-id">
+    <!-- Payment screenshot upload -->
+    <div style="margin-bottom:16px">
+      <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--dust);margin-bottom:8px">Upload Payment Screenshot</div>
+      <div class="ss-upload">
+        <label for="ss-file"><i class="fa-solid fa-paperclip"></i> Choose Screenshot</label>
+        <input type="file" id="ss-file" accept="image/*" onchange="uploadScreenshot()">
+      </div>
+      <div id="ss-confirm" style="display:none;padding:10px 12px;background:rgba(60,160,100,.1);border:1px solid rgba(60,160,100,.25);font-size:12px;color:#3CA064;margin-top:8px">
+        <i class="fa-solid fa-check"></i> Screenshot uploaded! We'll verify within 1–2 hours.
+      </div>
+    </div>
+    <a id="cm-wa" href="#" target="_blank" class="btn btn-wa" style="width:100%;justify-content:center;margin-bottom:10px"><i class="fa-brands fa-whatsapp"></i><span>Send via WhatsApp</span></a>
+    <button onclick="document.getElementById('confirm-modal').classList.remove('open')" class="btn btn-outline" style="width:100%;justify-content:center">Close</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-grid">
+    <div><span class="foot-script">Ankitha</span><span class="foot-sub">ABZ Usha · Beauty Zone</span><p class="foot-desc">Bhogadi's premier ladies-only beauty studio.</p>
+      <div class="foot-socials">
+        <a class="foot-soc" href="https://instagram.com/Ankitha_beauty_zone" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+        <a class="foot-soc" href="https://wa.me/916360645238" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+        <a class="foot-soc" href="tel:+916360645238"><i class="fa-solid fa-phone"></i></a>
+      </div>
+    </div>
+    <div><div class="foot-col-title">Explore</div><div class="foot-links"><a href="/">Home</a><a href="/services.html">Services</a><a href="/gallery.html">Gallery</a><a href="/booking.html">Book</a><a href="/contact.html">Contact</a></div></div>
+    <div><div class="foot-col-title">Services</div><div class="foot-links"><a href="/services.html">Bridal Makeup</a><a href="/services.html">Party Makeup</a><a href="/services.html">Mehendi</a><a href="/services.html">Hair</a><a href="/services.html">Skin</a></div></div>
+    <div><div class="foot-col-title">Contact</div>
+      <div class="fci"><div class="fci-icon"><i class="fa-solid fa-location-dot"></i></div><div class="fci-text">Bhogadi, Mysuru<br>Karnataka 570009</div></div>
+      <div class="fci"><div class="fci-icon"><i class="fa-solid fa-phone"></i></div><div class="fci-text"><a href="tel:+916360645238" style="color:rgba(255,255,255,.5)">+91 6360645238</a></div></div>
+    </div>
+  </div>
+  <div class="foot-bottom"><p>© 2025 Ankitha Beauty Zone · Bhogadi, Mysuru</p></div>
+</footer>
+
+<!-- CHATBOT -->
+<button id="chat-btn" onclick="toggleChat()"><i class="fa-solid fa-comment-dots"></i></button>
+<div id="chat-panel">
+  <div class="cp-head"><div class="cp-av"><i class="fa-solid fa-sparkles"></i></div><div><div class="cp-name">ABZ Assistant</div><div class="cp-status">● Online</div></div><button class="cp-close" onclick="toggleChat()"><i class="fa-solid fa-xmark"></i></button></div>
+  <div class="cp-msgs" id="cp-msgs"><div class="cp-msg bot">Need help booking? 📅 I'm here to assist!</div></div>
+  <div class="cp-actions">
+    <button class="cp-action" onclick="chatAction('whatsapp')"><i class="fa-brands fa-whatsapp"></i>Book via WhatsApp</button>
+    <button class="cp-action" onclick="chatAction('call')"><i class="fa-solid fa-phone"></i>Call Now</button>
+    <button class="cp-action" onclick="chatAction('services')"><i class="fa-solid fa-sparkles"></i>View Services</button>
+  </div>
+  <div class="cp-input-row"><input class="cp-input" id="cp-input" placeholder="Type a message..."><button class="cp-send" onclick="chatSend()"><i class="fa-solid fa-paper-plane"></i></button></div>
+</div>
+<a id="wa-float" href="https://wa.me/916360645238?text=Hi%20Ankitha%20Beauty%20Zone!%20I%20want%20to%20book." target="_blank">
+  <div class="waf-icon"><i class="fa-brands fa-whatsapp"></i></div>
+  <div><div class="waf-lbl">Book via</div><div class="waf-name">WhatsApp</div></div>
+</a>
+
+<script src="/js/api.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>
